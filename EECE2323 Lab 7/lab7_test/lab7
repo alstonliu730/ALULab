@@ -1,0 +1,49 @@
+
+lab7.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <loop-0xa>:
+   0:	1475                	addi	s0,s0,-3
+   2:	14e9                	addi	s1,s1,-6
+   4:	9526                	add	a0,a0,s1
+   6:	95a6                	add	a1,a1,s1
+   8:	8881                	andi	s1,s1,0
+
+0000000a <loop>:
+   a:	c511                	beqz	a0,16 <neg_end>
+   c:	c981                	beqz	a1,1c <end>
+   e:	94a2                	add	s1,s1,s0
+  10:	0505                	addi	a0,a0,1
+  12:	15fd                	addi	a1,a1,-1
+  14:	f87d                	bnez	s0,a <loop>
+
+00000016 <neg_end>:
+  16:	157d                	addi	a0,a0,-1
+  18:	8ca9                	xor	s1,s1,a0
+  1a:	0485                	addi	s1,s1,1
+
+0000001c <end>:
+  1c:	c044                	sw	s1,4(s0)
+
+Disassembly of section .riscv.attributes:
+
+00000000 <.riscv.attributes>:
+   0:	2841                	jal	90 <end+0x74>
+   2:	0000                	unimp
+   4:	7200                	.2byte	0x7200
+   6:	7369                	lui	t1,0xffffa
+   8:	01007663          	bgeu	zero,a6,14 <.riscv.attributes+0x14>
+   c:	001e                	c.slli	zero,0x7
+   e:	0000                	unimp
+  10:	7205                	lui	tp,0xfffe1
+  12:	3376                	.2byte	0x3376
+  14:	6932                	.2byte	0x6932
+  16:	7032                	.2byte	0x7032
+  18:	5f30                	lw	a2,120(a4)
+  1a:	326d                	jal	fffff9c4 <end+0xfffff9a8>
+  1c:	3070                	.2byte	0x3070
+  1e:	615f 7032 5f30      	.byte	0x5f, 0x61, 0x32, 0x70, 0x30, 0x5f
+  24:	30703263          	.4byte	0x30703263
+	...
